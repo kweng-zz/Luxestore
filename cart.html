@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeStore - Shopping Cart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="cart.js" defer></script>
+    <script src="auth-utils.js" defer></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Header (same as products.html) -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <a href="index.html" class="flex items-center gap-2">
+                        <i class="fas fa-store text-blue-700 text-2xl"></i>
+                        <h1 class="text-xl font-bold">LuxeStore</h1>
+                    </a>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="index.html" class="font-medium hover:text-blue-600">Home</a>
+                    <a href="products.html" class="font-medium hover:text-blue-600">Products</a>
+                    <a href="Categories.html" class="font-medium hover:text-blue-600">Categories</a>
+                    <a href="About.html" class="font-medium hover:text-blue-600">About</a>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <button onclick="window.location.href='cart.html'" class="relative p-2 hover:bg-gray-100 rounded-full">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span class="cart-count absolute -top-1 -right-1 bg-blue-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </button>
+                    <!-- User Button with Dropdown -->
+                    <div class="relative">
+                        <button id="user" class="p-2 hover:bg-gray-100 rounded-full">
+                            <i class="fas fa-user text-xl"></i>
+                        </button>
+                        <div id="userDropdown" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg z-50">
+                            <div id="authContent"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <!-- Breadcrumbs -->
+        <div class="text-sm text-gray-500 mb-8">
+            <a href="index.html" class="hover:text-blue-600">Home</a> 
+            <i class="fas fa-chevron-right mx-2 text-xs"></i> 
+            <a href="products.html" class="hover:text-blue-600">Products</a>
+            <i class="fas fa-chevron-right mx-2 text-xs"></i> 
+            <span class="text-gray-900">Shopping Cart</span>
+        </div>
+
+        <h1 class="text-3xl font-bold mb-8">Shopping Cart</h1>
+        
+        <div id="cart-empty" class="hidden text-center py-12">
+            <i class="fas fa-shopping-cart text-5xl text-gray-300 mb-4"></i>
+            <h2 class="text-2xl font-semibold text-gray-600 mb-2">Your cart is empty</h2>
+            <p class="text-gray-500 mb-6">Looks like you haven't added any items to your cart yet.</p>
+            <a href="products.html" class="inline-block px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors">
+                <i class="fas fa-shopping-bag mr-2"></i>Start Shopping
+            </a>
+        </div>
+
+        <div id="cart-content" class="hidden">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Cart Items -->
+                <div class="lg:w-2/3">
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                        <div class="p-6 border-b border-gray-100">
+                            <h2 class="text-xl font-semibold">Cart Items (<span id="item-count">0</span>)</h2>
+                        </div>
+                        <div id="cart-items-container" class="divide-y divide-gray-100">
+                            <!-- Cart items will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="lg:w-1/3">
+                    <div class="bg-white rounded-xl shadow-sm p-6 sticky top-24">
+                        <h2 class="text-xl font-semibold mb-6">Order Summary</h2>
+                        
+                        <div class="space-y-4 mb-6">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Subtotal</span>
+                                <span class="font-semibold">$<span id="cart-subtotal">0.00</span></span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Shipping</span>
+                                <span class="font-semibold">$<span id="shipping-cost">0.00</span></span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Tax</span>
+                                <span class="font-semibold">$<span id="tax-amount">0.00</span></span>
+                            </div>
+                            <div class="border-t border-gray-200 pt-4">
+                                <div class="flex justify-between text-lg font-bold">
+                                    <span>Total</span>
+                                    <span>$<span id="cart-total">0.00</span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button id="checkout-btn" class="w-full py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors mb-4">
+                            Proceed to Checkout
+                        </button>
+                        
+                        <button id="clear-cart-btn" class="w-full py-2 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 transition-colors">
+                            Clear Cart
+                        </button>
+                        
+                        <div class="mt-6 text-sm text-gray-500">
+                            <p class="mb-2"><i class="fas fa-shield-alt mr-2"></i>Secure checkout</p>
+                            <p><i class="fas fa-sync-alt mr-2"></i>Easy returns within 30 days</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Replace the entire script section in cart.html with this: -->
+<script>
+document.addEventListener('DOMContentLoaded', async function() {
+    console.log('Cart page loaded');
+    
+    if (typeof CartService === 'undefined') {
+        console.error('CartService not found!');
+        showError('Cart service not loaded. Please refresh the page.');
+        return;
+    }
+    
+    const cartService = new CartService();
+    
+    try {
+        await loadCart();
+    } catch (error) {
+        console.error('Failed to load cart:', error);
+        showError('Failed to load cart. Please try again.');
+    }
+    
+    async function loadCart() {
+        const cart = await cartService.getCart();
+        console.log('Cart data:', cart);
+        
+        const emptyEl = document.getElementById('cart-empty');
+        const contentEl = document.getElementById('cart-content');
+        
+        if (!cart.items || cart.items.length === 0) {
+            emptyEl.classList.remove('hidden');
+            contentEl.classList.add('hidden');
+            return;
+        }
+        
+        emptyEl.classList.add('hidden');
+        contentEl.classList.remove('hidden');
+        
+        // Update counts
+        document.getElementById('item-count').textContent = cart.itemCount || 0;
+        document.getElementById('cart-subtotal').textContent = cart.subtotal?.toFixed(2) || '0.00';
+        document.getElementById('cart-total').textContent = cart.subtotal?.toFixed(2) || '0.00';
+        
+        // Render items
+        renderCartItems(cart.items);
+        
+        // Add event listeners
+        setupEventListeners();
+    }
+    
+    function renderCartItems(items) {
+        const container = document.getElementById('cart-items-container');
+        if (!container) return;
+        
+        container.innerHTML = items.map(item => {
+            const product = item.product || {};
+            const variant = item.variant || {};
+            const currentPrice = item.currentPrice || product.price || 0;
+            const total = currentPrice * item.quantity;
+            
+            // Handle images
+            let images = [];
+            try {
+                images = typeof product.images === 'string' ? JSON.parse(product.images) : product.images;
+            } catch (e) {
+                images = product.images || [];
+            }
+            const imageUrl = images.length > 0 ? images[0] : 'https://via.placeholder.com/100x100?text=No+Image';
+            
+            return `
+                <div class="p-6 border-b border-gray-100" data-item-id="${item.id}">
+                    <div class="flex items-start">
+                        <div class="w-24 h-24 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0 mr-4">
+                            <img src="${imageUrl}" alt="${product.name}" 
+                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                        </div>
+                        
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-semibold text-lg hover:text-blue-600 cursor-pointer"
+                                        onclick="window.location.href='product-details.html?id=${product.id}'">
+                                        ${product.name}
+                                    </h3>
+                                    ${variant.name ? `<p class="text-gray-600 text-sm mt-1">${variant.name}</p>` : ''}
+                                    <p class="text-blue-600 font-bold text-lg mt-2">$${currentPrice.toFixed(2)}</p>
+                                </div>
+                                <button class="remove-item-btn text-gray-400 hover:text-red-500 p-2 transition-colors">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="mt-4 flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <button class="decrease-qty w-8 h-8 flex items-center justify-center border border-gray-300 rounded-l-lg hover:bg-gray-50 transition-colors">
+                                        <i class="fas fa-minus text-xs"></i>
+                                    </button>
+                                    <input type="number" 
+                                           value="${item.quantity}" 
+                                           min="1" 
+                                           max="${variant.inventoryCount || product.inventoryCount || 99}"
+                                           class="quantity-input w-12 h-8 border-t border-b border-gray-300 text-center focus:outline-none focus:border-blue-500">
+                                    <button class="increase-qty w-8 h-8 flex items-center justify-center border border-gray-300 rounded-r-lg hover:bg-gray-50 transition-colors">
+                                        <i class="fas fa-plus text-xs"></i>
+                                    </button>
+                                </div>
+                                <div class="font-bold text-lg">$${total.toFixed(2)}</div>
+                            </div>
+                            
+                            ${item.isAvailable === false ? `
+                                <div class="mt-3 text-sm text-red-500">
+                                    <i class="fas fa-exclamation-circle mr-1"></i>
+                                    Only ${variant.inventoryCount || product.inventoryCount} in stock
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+    
+    function setupEventListeners() {
+        // Decrease quantity
+        document.querySelectorAll('.decrease-qty').forEach(button => {
+            button.addEventListener('click', async function() {
+                const itemId = this.closest('[data-item-id]').dataset.itemId;
+                const input = this.nextElementSibling;
+                let newQty = parseInt(input.value) - 1;
+                if (newQty < 1) newQty = 0;
+                await cartService.updateCartItemQuantity(itemId, newQty);
+                await loadCart();
+            });
+        });
+        
+        // Increase quantity
+        document.querySelectorAll('.increase-qty').forEach(button => {
+            button.addEventListener('click', async function() {
+                const itemId = this.closest('[data-item-id]').dataset.itemId;
+                const input = this.previousElementSibling;
+                let newQty = parseInt(input.value) + 1;
+                await cartService.updateCartItemQuantity(itemId, newQty);
+                await loadCart();
+            });
+        });
+        
+        // Quantity input change
+        document.querySelectorAll('.quantity-input').forEach(input => {
+            input.addEventListener('change', async function() {
+                const itemId = this.closest('[data-item-id]').dataset.itemId;
+                let newQty = parseInt(this.value);
+                if (newQty < 1) newQty = 1;
+                await cartService.updateCartItemQuantity(itemId, newQty);
+                await loadCart();
+            });
+        });
+        
+        // Remove item
+        document.querySelectorAll('.remove-item-btn').forEach(button => {
+            button.addEventListener('click', async function() {
+                const itemId = this.closest('[data-item-id]').dataset.itemId;
+                if (confirm('Remove this item from cart?')) {
+                    await cartService.removeCartItem(itemId);
+                    await loadCart();
+                }
+            });
+        });
+        
+        // Clear cart
+        const clearBtn = document.getElementById('clear-cart-btn');
+        if (clearBtn) {
+            clearBtn.addEventListener('click', async function() {
+                if (confirm('Clear all items from cart?')) {
+                    await cartService.clearCart();
+                    await loadCart();
+                }
+            });
+        }
+        
+        // Checkout
+        const checkoutBtn = document.getElementById('checkout-btn');
+        if (checkoutBtn) {
+            checkoutBtn.addEventListener('click', function() {
+                cartService.showNotification('Checkout will be implemented in Phase 3!', 'info');
+            });
+        }
+    }
+    
+    function showError(message) {
+        const container = document.getElementById('cart-items-container');
+        if (container) {
+            container.innerHTML = `
+                <div class="p-8 text-center">
+                    <i class="fas fa-exclamation-triangle text-4xl text-red-500 mb-4"></i>
+                    <p class="text-red-600 font-semibold mb-2">${message}</p>
+                    <button onclick="window.location.reload()" 
+                            class="mt-4 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                        <i class="fas fa-redo mr-2"></i> Retry
+                    </button>
+                </div>
+            `;
+        }
+    }
+});
+</script>
+</body>
+</html>

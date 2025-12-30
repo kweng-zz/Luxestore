@@ -1,0 +1,3 @@
+[submodule "luxestore-backend"]
+	path = luxestore-backend
+	url = https://github.com/kweng-zz/Luxestore2.git

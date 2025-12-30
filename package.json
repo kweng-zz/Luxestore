@@ -1,0 +1,20 @@
+{
+  "name": "luxestore-frontend",
+  "version": "1.0.0",
+  "description": "LuxeStore e-commerce frontend",
+  "main": "index.html",
+  "scripts": {
+    "dev": "tailwindcss -i ./input.css -o ./style.css --watch",
+    "build": "tailwindcss -i ./input.css -o ./style.css --minify"
+  },
+  "keywords": [
+    "ecommerce",
+    "tailwind"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "tailwindcss": "^3.4.1",
+    "postcss": "^8.4.32"
+  }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Fixed Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="login.css">
+    <title>Luxestore - Login</title>
+</head>
+<body>
+    
+    <div class="container" id="container">
+        <!-- Sign In Form -->
+        <div class="form-container sign-in">
+            <form id="loginForm">
+                <h1>Sign In</h1>
+                <div id="loginMessage" class="message"></div>
+                <div class="social-icons">
+                    <a href="http://localhost:3000/auth/google/login" class="icon google-login" title="Sign in with Google">
+                        <i class="fab fa-google"></i>
+                    </a>
+                </div>
+                <span>or use your email password</span>
+                <input type="email" id="loginEmail" placeholder="Email" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <a href="#" class="forgot">Forgot Your Password?</a>
+                <button type="submit">Sign In</button>
+            </form>
+        </div>
+
+        <!-- Sign Up Form -->
+        <div class="form-container sign-up">
+            <form id="registerForm">
+                <h1>Create Account</h1>
+                <div id="registerMessage" class="message"></div>
+                <div class="social-icons">
+                    <a href="http://localhost:3000/auth/google/login" class="icon google-login" title="Sign up with Google">
+                        <i class="fab fa-google"></i>
+                    </a>
+                </div>
+                <span>or use your email for registration</span>
+                <input type="text" id="registerFirstName" placeholder="First Name" required>
+                <input type="text" id="registerLastName" placeholder="Last Name">
+                <input type="email" id="registerEmail" placeholder="Email" required>
+                <input type="password" id="registerPassword" placeholder="Password" required>
+                <input type="password" id="registerConfirmPassword" placeholder="Confirm Password" required>
+                <label class="checkbox">
+                    <input type="checkbox" id="marketingOptIn" checked>
+                    <span>I want to receive marketing emails</span>
+                </label>
+                <button type="submit">Sign Up</button>
+            </form>
+        </div>
+
+        <!-- Toggle Container -->
+        <div class="toggle-container">
+            <div class="toggle">
+                <div class="toggle-panel toggle-left">
+                    <h1>Welcome Back!</h1>
+                    <p>Enter your personal details to use all of site features</p>
+                    <button class="hidden" id="login">Sign In</button>
+                </div>
+                <div class="toggle-panel toggle-right">
+                    <h1>Hello, Friend!</h1>
+                    <p>Register to use all of the site features</p>
+                    <button class="hidden" id="register">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <script src="login.js"></script>
+</body>
+</html>
